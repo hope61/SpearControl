@@ -1,0 +1,4 @@
+name: SpearControl
+version: '1.0-SNAPSHOT'
+main: org.hope.spearControl.SpearControl
+api-version: '1.21'
