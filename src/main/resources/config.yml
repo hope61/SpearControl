@@ -1,0 +1,54 @@
+# SpearControl Plugin Configuration
+# This file controls various aspects of spear behavior on your server
+
+# Spear crafting settings
+crafting:
+  # Allow players to craft spears
+  enabled: true
+  # Require specific permission to craft spears (requires spearcontrol.craft)
+  require_permission: false
+
+# Spear usage settings
+usage:
+  # Allow players to use spears at all
+  enabled: true
+  # Require specific permission to use spears (requires spearcontrol.use)
+  require_permission: false
+
+# Lunge attack settings
+# Note: Currently removes lunge enchantment since Paper doesn't allow cancelling the attack
+lunge:
+  # Enable lunge attacks with spears
+  enabled: true
+  # Require specific permission to lunge (requires spearcontrol.lunge)
+  require_permission: false
+
+# Netherite upgrade settings
+netherite_upgrade:
+  # Allow netherite spear upgrades in smithing tables
+  enabled: true
+  # Require specific permission to upgrade spears (requires spearcontrol.upgrade)
+  require_permission: false
+
+# Messages settings
+messages:
+  # Message prefix for all SpearControl messages
+  prefix: "&6[SpearControl] "
+
+  # Action restriction messages
+  lunge_disabled: "&cLunge is disabled! Enchantment removed."
+  lunge_permision: "&cYou don't have permission to use lunge! Enchantment removed."
+  usage_disabled: "&cSpears are completely disabled on this server!"
+  usage_permission: "&cYou don't have permission to use spears!"
+
+  # Crafting table UI settings
+  crafting_pane_prefix: true
+  crafting_title: "&cRECIPE LOCKED"
+
+  # Lore messages for crafting table restrictions
+  crafting_disabled: "&7This item is currently &cDisabled&7."
+  crafting_permission: "&7You don't have the permission to craft this item."
+
+  # Lore messages for smithing table restrictions
+  upgrade_disabled: "&7Netherite upgrades are &cDisabled&7."
+  upgrade_permission: "&7You don't have the permission to upgrade"

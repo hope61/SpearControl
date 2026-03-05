@@ -1,4 +1,21 @@
 name: SpearControl
-version: '1.0-SNAPSHOT'
+version: '1.0'
 main: org.hope.spearControl.SpearControl
-api-version: '1.21'
+api-version: '1.21.11'
+author: Hope
+description: 'Comprehensive spear control plugin with crafting, usage, and enchantment restrictions'
+depend: [ProtocolLib]
+
+permissions:
+  spearcontrol.use:
+    description: "Allows players to use spears for attacks and interactions"
+    default: false
+  spearcontrol.craft:
+    description: "Allows players to craft spears in crafting tables"
+    default: false
+  spearcontrol.lunge:
+    description: "Allows players to keep lunge enchantments on spears"
+    default: false
+  spearcontrol.upgrade:
+    description: "Allows players to upgrade spears to netherite in smithing tables"
+    default: false
