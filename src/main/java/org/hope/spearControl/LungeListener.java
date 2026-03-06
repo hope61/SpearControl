@@ -15,6 +15,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCreativeEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
@@ -72,6 +73,11 @@ public class LungeListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         ScheduleCheckAndStrip(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onLeave(PlayerQuitEvent event){
+        messageCooldown.remove(event.getPlayer().getUniqueId());
     }
 
     /**
@@ -138,7 +144,7 @@ public class LungeListener implements Listener {
 
         if (!messageCooldown.containsKey(uuid) || (now - messageCooldown.get(uuid) > 3000)) {
             boolean lungeEnabledGlobally = section.getBoolean("enabled", true);
-            String messageKey = lungeEnabledGlobally ? "lunge_permision" : "lunge_disabled";
+            String messageKey = lungeEnabledGlobally ? "lunge_permission" : "lunge_disabled";
 
             String prefix = messagesSection.getString("prefix", "&6[SpearControl] ");
             String message = messagesSection.getString(messageKey, "&cAction restricted!");

@@ -1,7 +1,8 @@
 package org.hope.spearControl;
 
-import org.bukkit.Bukkit;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.Bukkit;
 
 //TODO add the option to disable spears entirely(remove them from inventorys)
 
@@ -10,6 +11,13 @@ public final class SpearControl extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        try {
+            int pluginId = 29939;
+            Metrics metrics = new Metrics(this, pluginId);
+            getLogger().info("Successfully initialized bStats metrics");
+        } catch (Exception e) {
+            getLogger().warning("Failed to initialize bStats metrics: " + e.getMessage());
+        }
         Bukkit.getPluginManager().registerEvents(new LungeListener(this), this);
         Bukkit.getPluginManager().registerEvents(new SpearUsageListener(this), this);
         Bukkit.getPluginManager().registerEvents(new SpearCraftListener(this), this);

@@ -37,7 +37,7 @@ messages:
 
   # Action restriction messages
   lunge_disabled: "&cLunge is disabled! Enchantment removed."
-  lunge_permision: "&cYou don't have permission to use lunge! Enchantment removed."
+  lunge_permission: "&cYou don't have permission to use lunge! Enchantment removed."
   usage_disabled: "&cSpears are completely disabled on this server!"
   usage_permission: "&cYou don't have permission to use spears!"
 
@@ -51,4 +51,4 @@ messages:
 
   # Lore messages for smithing table restrictions
   upgrade_disabled: "&7Netherite upgrades are &cDisabled&7."
-  upgrade_permission: "&7You don't have the permission to upgrade"
+  upgrade_permission: "&7You don't have the permission to upgrade this item."
