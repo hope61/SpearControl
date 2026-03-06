@@ -1,4 +1,4 @@
-package org.hope.spearControl;
+package org.hope.spearControl.Listeners;
 
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
@@ -16,6 +16,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
+import org.hope.spearControl.Utils;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -56,7 +57,7 @@ public class SpearUsageListener implements Listener {
                 Player player = event.getPlayer();
                 ItemStack item = player.getInventory().getItemInMainHand();
 
-                if (item == null || !item.getType().name().contains("SPEAR")) return;
+                if (!Utils.isSpear(item)) return;
 
                 ConfigurationSection usage = plugin.getConfig().getConfigurationSection("usage");
                 if (usage == null) return;

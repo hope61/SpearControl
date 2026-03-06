@@ -1,4 +1,4 @@
-package org.hope.spearControl;
+package org.hope.spearControl.Listeners;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -15,6 +15,7 @@ import org.bukkit.event.inventory.PrepareSmithingEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
+import org.hope.spearControl.Utils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +43,7 @@ public class SpearCraftListener implements Listener {
     @EventHandler
     public void onPrepareSpearCraft(PrepareItemCraftEvent event) {
         ItemStack result = event.getInventory().getResult();
-        if (result == null || !result.getType().name().contains("SPEAR")) return;
+        if (!Utils.isSpear(result)) return;
 
         Player player = (Player) event.getViewers().get(0);
         RestrictionReason reason = getRestrictionReason(player, "crafting");
@@ -59,7 +60,7 @@ public class SpearCraftListener implements Listener {
     @EventHandler
     public void onPrepareSmithing(PrepareSmithingEvent event) {
         ItemStack result = event.getResult();
-        if (result == null || !result.getType().name().equals("NETHERITE_SPEAR")) return;
+        if (!Utils.isSpear(result)) return;
 
         Player player = (Player) event.getViewers().get(0);
         RestrictionReason reason = getRestrictionReason(player, "netherite_upgrade");

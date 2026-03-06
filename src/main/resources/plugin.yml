@@ -6,6 +6,12 @@ author: Hope
 description: 'Comprehensive spear control plugin with crafting, usage, and enchantment restrictions'
 depend: [ProtocolLib]
 
+commands:
+  spearcontrol:
+    description: 'SpearControl admin commands'
+    usage: '/spearcontrol <reload|status>'
+    permission: spearcontrol.admin
+
 permissions:
   spearcontrol.use:
     description: "Allows players to use spears for attacks and interactions"
@@ -19,3 +25,6 @@ permissions:
   spearcontrol.upgrade:
     description: "Allows players to upgrade spears to netherite in smithing tables"
     default: false
+  spearcontrol.admin:
+    description: "Allows access to SpearControl admin commands"
+    default: op

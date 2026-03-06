@@ -1,4 +1,4 @@
-package org.hope.spearControl;
+package org.hope.spearControl.Listeners;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -18,6 +18,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
+import org.hope.spearControl.Utils;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -86,10 +87,6 @@ public class LungeListener implements Listener {
      * @param player the player to check
      */
     private void ScheduleCheckAndStrip(Player player) {
-        if (!plugin.getConfig().getBoolean("usage.enabled", true)) {
-            return;
-        }
-
         boolean lungeEnabled = section.getBoolean("enabled", true);
         boolean hasPerm = !section.getBoolean("require_permission") || player.hasPermission("spearcontrol.lunge");
 
@@ -124,10 +121,12 @@ public class LungeListener implements Listener {
      * @return true if the item was modified, false otherwise
      */
     private boolean checkAndStrip(Player player, ItemStack item) {
-        if (item == null || item.getType() == Material.AIR || !item.getType().name().contains("SPEAR")) return false;
+        if (!Utils.isSpear(item)) return false;
 
-        if (item.containsEnchantment(Enchantment.LUNGE)) {
-            item.removeEnchantment(Enchantment.LUNGE);
+        Enchantment lungeEnchant = Utils.getLungeEnchantment();
+        if (lungeEnchant != null && item.containsEnchantment(lungeEnchant)) {
+            plugin.getLogger().info("Removing LUNGE enchantment from " + item.getType().name() + " for player " + player.getName());
+            item.removeEnchantment(lungeEnchant);
             notifyPlayer(player);
             return true;
         }
